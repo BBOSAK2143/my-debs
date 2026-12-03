@@ -33,5 +33,5 @@ sudo apt install -y ./videos-to-roku-fullscreen_6.3_all.deb
 ---
 
 ## Other Tools in This Repository
-* **`drive-mounter_1.0.0_all.deb`** — Easy desktop drive mounting utility for Ubuntu/Linux Mint.
+* **`drive-mounter_2.0_all.deb`** — Easy desktop drive mounting utility for Ubuntu/Linux Mint.
 * **`deb-inspector-build.deb`** — Quick `.deb` package inspection helper.
