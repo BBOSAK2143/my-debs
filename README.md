@@ -4,11 +4,11 @@ Beginner-friendly, single-click `.deb` tools built to fix everyday Ubuntu and Li
 
 ---
 
-## Featured Suite: **Videos to Roku Fullscreen & Media Organizer (`videos-to-roku-fullscreen_6.2_all.deb`)**
+## Featured Suite: **Videos to Roku Fullscreen & Media Organizer (`videos-to-roku-fullscreen_6.3_all.deb`)**
 
 **One single `.deb` file. Two seamlessly connected desktop apps. Zero guesswork.**
 
-> **Unified All-in-One Package:** `videos-to-roku-fullscreen_6.2_all.deb` includes **both** **Videos to Roku Fullscreen** and **Media Organizer** in one single download, and automatically replaces/upgrades any older standalone `roku-fullscreen`, `media-organizer`, or `series-organizer` packages.
+> **Unified All-in-One Package:** `videos-to-roku-fullscreen_6.3_all.deb` includes **both** **Videos to Roku Fullscreen** and **Media Organizer** in one single download, and automatically replaces/upgrades any older standalone `roku-fullscreen`, `media-organizer`, or `series-organizer` packages.
 
 ### What's Inside
 1. **Media Organizer (`media-organizer`)**
@@ -23,11 +23,11 @@ Beginner-friendly, single-click `.deb` tools built to fix everyday Ubuntu and Li
    * **Built-In Beginner Guides:** Both apps include complete **Instructions** tabs right inside the window.
 
 ### Quick Install
-Download **`videos-to-roku-fullscreen_6.2_all.deb`** above, then double-click it—or run in a terminal:
+Download **`videos-to-roku-fullscreen_6.3_all.deb`** above, then double-click it—or run in a terminal:
 
 ```bash
 sudo apt update
-sudo apt install -y ./videos-to-roku-fullscreen_6.2_all.deb
+sudo apt install -y ./videos-to-roku-fullscreen_6.3_all.deb
 ```
 
 ---
