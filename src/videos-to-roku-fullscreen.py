@@ -157,7 +157,7 @@ def build_roku_ffmpeg_args(input_path, english_only=True, aspect_mode="16:9"):
     max_kbps = int(target_kbps * 1.25)
     buf_kbps = int(target_kbps * 2.0)
     hw = detect_hw()
-    v_args = (["-c:v", "h264_vaapi", "-qp", "26", "-b:v", f"{target_kbps}k"] if hw == "vaapi"
+    v_args = (["-c:v", "h264_vaapi", "-rc_mode", "VBR", "-b:v", f"{target_kbps}k"] if hw == "vaapi"
               else ["-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast", "-crf", "25"])
     return [
         *audio_map,
@@ -274,7 +274,7 @@ def scan_bluray_handbrake(dev):
 
 class RokuWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="Roku Fullscreen Converter v7.5")
+        super().__init__(application=app, title="Roku Fullscreen Converter v7.6")
         self.set_default_size(780, 700)
         self.step1_items = []
         self.step2_items = []
