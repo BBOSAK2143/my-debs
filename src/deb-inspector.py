@@ -43,7 +43,7 @@ _sys.excepthook = _bbosak_excepthook
 
 class DebInspector(Gtk.Window):
  def __init__(self, deb_path=None):
-  super().__init__(title="Linux Desktop Tools .deb Package Inspector v1.3.1")
+  super().__init__(title="Linux Desktop Tools .deb Package Inspector v1.4")
   self.set_default_size(860, 640)
   self.set_border_width(10)
   self.deb_path = deb_path
@@ -66,8 +66,7 @@ class DebInspector(Gtk.Window):
   self.btn_uninst = Gtk.Button(label="🗑 Uninstall")
   self.btn_uninst.get_style_context().add_class("destructive-action")
   self.btn_uninst.connect("clicked", self.on_uninstall)
-  self.btn_uninst.set_no_show_all(True)
-  self.btn_uninst.hide()
+  self.btn_uninst.set_sensitive(False)
   top.pack_end(self.btn_uninst, False, False, 0)
 
   self.btn_launch = Gtk.Button(label="🚀 Launch App")
@@ -172,13 +171,13 @@ class DebInspector(Gtk.Window):
     self.btn_inst.set_label(f"Reinstall ({ver})")
    else:
     self.btn_inst.set_label(f"Upgrade ({cur_v} → {ver})")
-   self.btn_uninst.show()
+   self.btn_uninst.set_sensitive(True)
    if self.launch_cmd:
     self.btn_launch.set_label(f"🚀 Launch {self.launch_name}")
     self.btn_launch.show()
   else:
    self.btn_inst.set_label("Install Package")
-   self.btn_uninst.hide()
+   self.btn_uninst.set_sensitive(False)
   self.btn_inst.set_sensitive(True)
 
   desks = [d for d in ("GNOME", "MATE", "Cinnamon", "XFCE", "KDE", "Wayland", "X11") if d.lower() in (info + files).lower()]
@@ -218,7 +217,7 @@ class DebInspector(Gtk.Window):
     self.btn_inst.set_sensitive(True)
     self.btn_inst.set_label("Reinstall Package" if ok else "Install / Upgrade .deb")
     if ok:
-     self.btn_uninst.show()
+     self.btn_uninst.set_sensitive(True)
      if self.launch_cmd:
       self.btn_launch.set_label(f"🚀 Launch {self.launch_name}")
       self.btn_launch.show()
@@ -284,7 +283,7 @@ class DebInspector(Gtk.Window):
     self.btn_inst.set_sensitive(True)
     self.btn_uninst.set_sensitive(True)
     if ok:
-     self.btn_uninst.hide()
+     self.btn_uninst.set_sensitive(False)
      self.btn_inst.set_label("Install Package")
      self.summary.set_markup(f"<span foreground=\"#1b8a2e\" weight=\"bold\">✅ Uninstalled {GLib.markup_escape_text(self.pkg_name)} cleanly!</span>")
     else:
