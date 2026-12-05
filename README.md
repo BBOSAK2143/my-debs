@@ -13,3 +13,5 @@ Includes tools like **`videos-to-roku-fullscreen`**, **`drive-mounter`**, **`nem
 - **QuickNSimplePhoto (`quicknsimple-photo` v1.0):** Effortless photo editor (1-click Auto-Brighten & Color Fix, Drag-Crop, Email/Web/4x6 Print Resize, Big Text Captions, Rotate/Flip/Undo, Read Aloud & High Contrast) with zero GIMP clutter.
 
 - **QuickNSimple3D (`quicknsimple-3d` v1.1):** Effortless 3D builder, 3D-printer `.STL`/`.OBJ` maker, and 1-click `512x512` transparent 3D desktop `.PNG` icon creator (Box, Cylinder, Ball, Cone, Pyramid, 3D Nameplate/Keychain maker, exact millimeter sliders, Read Aloud & High Contrast).
+
+- **QuickNSimpleAudio (`quicknsimple-audio` v1.0):** Effortless voice recorder, trimmer, volume booster, CD-transparent gapless MP3 ripper (with zero-pause car Bluetooth mode), and automatic Split-Album CD/Phone/MicroSD tag fixer (`Song (feat. Guest)` + unified Album Artist).
