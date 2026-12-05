@@ -9,3 +9,5 @@ Beginner-friendly, single-click `.deb` tools built to fix everyday Ubuntu and Li
 Includes tools like **`videos-to-roku-fullscreen`**, **`drive-mounter`**, **`nemo-default-switcher`**, and **`ubuntu-upgrade-doctor_1.0_all.deb`** (which cures Ubuntu's vanishing *"Upgrade..."* button bug and rescues stranded upgrades). For full details and installation instructions, see the repository documentation.
 
 - **QuickNSimpleOffice (`quicknsimple-office` v1.4):** Effortless all-in-one office suite (Write, Auto-Total Lists & Budgets, Slides, Draw, PDF Helper) with 1-click Read Aloud, Big Text/High Contrast toggle, and native Word/Excel/PowerPoint/LibreOffice/PDF export.
+
+- **QuickNSimplePhoto (`quicknsimple-photo` v1.0):** Effortless photo editor (1-click Auto-Brighten & Color Fix, Drag-Crop, Email/Web/4x6 Print Resize, Big Text Captions, Rotate/Flip/Undo, Read Aloud & High Contrast) with zero GIMP clutter.
