@@ -129,6 +129,15 @@ def _guess_split_from_filenames(r_dir, audio_files):
         return (r_dir, os.path.basename(os.path.dirname(r_dir)), os.path.basename(r_dir), len(audio_files), f"{len(prefixes)} artists in filenames")
     return None
 
+def _guess_artist_from_path(r_dir):
+    base = os.path.basename(r_dir)
+    low = base.lower()
+    # Handle Double-CD subfolders like "Disc 2", "CD 2", "Disk 1"
+    if any(low.startswith(k) for k in ("disc ", "disc", "cd ", "cd", "disk ")) and len(base) <= 10:
+        alb_dir = os.path.dirname(r_dir)
+        return os.path.basename(os.path.dirname(alb_dir)), f"{os.path.basename(alb_dir)} ({base})"
+    return os.path.basename(os.path.dirname(r_dir)), base
+
 def scan_broken_albums(root_folder, progress_cb=None, is_cancelled=None, quick_mode=True):
     skip_dirs = {"android", ".thumbnails", "ringtones", "notifications", "alarms", "podcasts", ".trash", "dcim", "pictures", "movies"}
     album_dirs = []
@@ -139,15 +148,14 @@ def scan_broken_albums(root_folder, progress_cb=None, is_cancelled=None, quick_m
             return []
         cur = stack.pop()
         seen += 1
-        if progress_cb and seen % 20 == 1:
+        if progress_cb and seen % 25 == 1:
             GLib.idle_add(progress_cb, -1.0, f"Listing folders ({seen})...")
         audio_files = []
         try:
             with os.scandir(cur) as it:
                 for entry in it:
                     name = entry.name
-                    if name.startswith("."):
-                        continue
+                    if name.startswith("."): continue
                     if entry.is_dir(follow_symlinks=False):
                         if name.lower() not in skip_dirs:
                             stack.append(entry.path)
@@ -155,46 +163,49 @@ def scan_broken_albums(root_folder, progress_cb=None, is_cancelled=None, quick_m
                         audio_files.append(entry.path)
         except Exception:
             continue
-        if len(audio_files) >= 2:
+        if len(audio_files) >= 1:
             album_dirs.append((cur, sorted(audio_files)))
 
     broken = []
     total = len(album_dirs)
     t0 = time.time()
+    bad_names = {"", "unknown", "unknown artist", "various", "various artists", "artist", "none"}
     for idx, (r_dir, audio_files) in enumerate(album_dirs, 1):
         if is_cancelled and is_cancelled():
             return []
+        folder_art, folder_alb = _guess_artist_from_path(r_dir)
         if quick_mode:
             if progress_cb and (idx % 40 == 1 or idx == total):
                 GLib.idle_add(progress_cb, idx / max(1, total), f"Quick scan {idx}/{total} ({len(broken)} split)...")
             hit = _guess_split_from_filenames(r_dir, audio_files)
             if hit:
-                broken.append(hit)
+                broken.append((r_dir, folder_art, folder_alb, len(audio_files), hit[4]))
         else:
             if progress_cb and (idx % 5 == 1 or idx == total):
                 eta = int((total - idx) / max(0.2, idx / max(0.1, time.time() - t0)))
-                GLib.idle_add(progress_cb, idx / max(1, total), f"Deep scan {idx}/{total} (~{eta}s left, {len(broken)} split)...")
+                GLib.idle_add(progress_cb, idx / max(1, total), f"Deep scan {idx}/{total} (~{eta}s, {len(broken)} found): {os.path.basename(r_dir)}")
             artists, album_artists, albums = [], set(), set()
-            sample = [audio_files[0], audio_files[-1]] if len(audio_files) > 1 else audio_files
-            for fp in sample:
+            blank_count = 0
+            for fp in audio_files:
                 tags = read_clean_tags(fp, allow_ffprobe=False)
                 a = tags.get("artist", "").strip()
-                if a and "unknown" not in a.lower():
+                if a and a.lower() not in bad_names:
                     artists.append(a)
+                else:
+                    blank_count += 1
                 aa = tags.get("album_artist", "").strip()
-                if aa and "unknown" not in aa.lower():
+                if aa and aa.lower() not in bad_names:
                     album_artists.add(aa.lower())
                 if tags.get("album"):
-                    albums.add(tags["album"].lower())
+                    albums.add(tags["album"].strip().lower())
             unique_artists = set(a.lower() for a in artists)
-            missing_artist = (len(unique_artists) == 0 and len(album_artists) == 0)
+            has_unknown_tracks = (blank_count > 0 and len(album_artists) == 0)
             split_by_artist = (len(unique_artists) > 1 and len(album_artists) != 1)
             split_by_album = (len(albums) > 1)
-            if missing_artist or split_by_artist or split_by_album:
-                guess_artist = Counter(artists).most_common(1)[0][0] if artists else os.path.basename(os.path.dirname(r_dir))
-                guess_album = os.path.basename(r_dir)
-                reason = "Missing Artist (Unknown)" if missing_artist else (f"{len(unique_artists)} track artists" if split_by_artist else f"{len(albums)} album titles")
-                broken.append((r_dir, guess_artist, guess_album, len(audio_files), reason))
+            if has_unknown_tracks or split_by_artist or split_by_album:
+                guess_artist = Counter(artists).most_common(1)[0][0] if artists else folder_art
+                reason = f"{blank_count} Unknown Artist track(s)" if has_unknown_tracks else (f"{len(unique_artists)} track artists" if split_by_artist else f"{len(albums)} album titles")
+                broken.append((r_dir, guess_artist, folder_alb, len(audio_files), reason))
     return broken
 
 def fix_album_tags_in_folder(folder_path, main_artist, album_name, move_guest_to_title=True, stop_flag=None):
@@ -327,7 +338,7 @@ def rip_cd_mp3(out_dir, artist, album, join_seamless=False, progress_cb=None):
 
 class QuickNSimpleAudio(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="QuickNSimpleAudio v2.5")
+        super().__init__(application=app, title="QuickNSimpleAudio v2.7")
         self.set_default_size(700, 520)
         self.high_contrast = False
         self.speech_proc = None
@@ -538,7 +549,7 @@ class QuickNSimpleAudio(Gtk.ApplicationWindow):
         gl.set_line_wrap(True); gl.set_selectable(True)
         gl.set_margin_top(12); gl.set_margin_start(12); gl.set_margin_end(12)
         gl.set_markup(
-            "<b>QuickNSimpleAudio v2.5 — Plain-English Guide</b>\n\n"
+            "<b>QuickNSimpleAudio v2.7 — Plain-English Guide</b>\n\n"
             "• <b>⚡ Quick Scan (2 Sec):</b> Scans thousands of folders on your PC, phone, or microSD card in ~2 seconds without downloading audio files over USB.\n"
             "• <b>🔍 Deep Scan:</b> Reads ID3 tag headers inside MP3s to catch split albums whose filenames look normal.\n"
             "• <b>✨ Fix Checked Albums:</b> Moves guest credits into song titles (<tt>Song (feat. Guest)</tt>) and sets one unified <b>Album Artist</b>."
@@ -624,8 +635,9 @@ class QuickNSimpleAudio(Gtk.ApplicationWindow):
         dlg.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, "Fix Album Now", Gtk.ResponseType.OK)
         box = dlg.get_content_area()
         box.set_spacing(6); box.set_margin_top(10); box.set_margin_bottom(10); box.set_margin_start(12); box.set_margin_end(12)
-        art_ent = Gtk.Entry(); art_ent.set_text(os.path.basename(os.path.dirname(folder)))
-        alb_ent = Gtk.Entry(); alb_ent.set_text(os.path.basename(folder))
+        g_art, g_alb = _guess_artist_from_path(folder)
+        art_ent = Gtk.Entry(); art_ent.set_text(g_art)
+        alb_ent = Gtk.Entry(); alb_ent.set_text(g_alb)
         box.add(Gtk.Label(label=f"Folder: {os.path.basename(folder)}", xalign=0))
         box.add(Gtk.Label(label="Main Artist:", xalign=0)); box.add(art_ent)
         box.add(Gtk.Label(label="Album Title:", xalign=0)); box.add(alb_ent)
