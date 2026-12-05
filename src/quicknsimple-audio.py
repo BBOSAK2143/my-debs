@@ -77,25 +77,76 @@ def detect_phone_music_dirs():
                 found.append((f"SD / USB ({drv})", mus if os.path.isdir(mus) else dp))
     return found
 
-def scan_broken_albums(root_folder):
-    broken = []
-    for r_dir, _dirs, fnames in os.walk(root_folder):
+def read_fast_tags(fp):
+    tags = {}
+    ext = os.path.splitext(fp)[1].lower()
+    try:
+        with open(fp, "rb") as f:
+            head = f.read(65536)
+            if ext == ".mp3" and head[:3] == b"ID3":
+                pos = 10
+                end = min(len(head), 10 + (((head[6]&0x7f)<<21)|((head[7]&0x7f)<<14)|((head[8]&0x7f)<<7)|(head[9]&0x7f)))
+                fmap = {b"TIT2": "title", b"TPE1": "artist", b"TPE2": "album_artist", b"TALB": "album"}
+                while pos + 10 <= end:
+                    fid = head[pos:pos+4]
+                    fsz = int.from_bytes(head[pos+4:pos+8], "big")
+                    if fsz <= 0 or pos + 10 + fsz > end: break
+                    if fid in fmap:
+                        raw = head[pos+10:pos+10+fsz]
+                        enc = raw[0] if raw else 0
+                        body = raw[1:]
+                        dec = "utf-16" if enc in (1, 2) else ("utf-8" if enc == 3 else "latin-1")
+                        val = body.decode(dec, errors="ignore").replace("\x00", "").strip()
+                        if val: tags[fmap[fid]] = val
+                    pos += 10 + fsz
+            if not tags:
+                f.seek(0, os.SEEK_END)
+                sz = f.tell()
+                if sz >= 128:
+                    f.seek(sz - 128)
+                    t1 = f.read(128)
+                    if t1[:3] == b"TAG":
+                        t = t1[3:33].decode("latin-1", errors="ignore").replace("\x00", "").strip()
+                        a = t1[33:63].decode("latin-1", errors="ignore").replace("\x00", "").strip()
+                        al = t1[63:93].decode("latin-1", errors="ignore").replace("\x00", "").strip()
+                        if t: tags["title"] = t
+                        if a: tags["artist"] = a
+                        if al: tags["album"] = al
+    except Exception:
+        pass
+    if tags:
+        return tags
+    r = subprocess.run(["ffprobe", "-v", "quiet", "-show_entries", "format_tags=title,artist,album_artist,album", "-of", "json", fp], capture_output=True, text=True)
+    try:
+        return {k.lower(): v.strip() for k, v in json.loads(r.stdout or "{}").get("format", {}).get("tags", {}).items() if v}
+    except Exception:
+        return {}
+
+def scan_broken_albums(root_folder, progress_cb=None):
+    skip_dirs = {"android", ".thumbnails", "ringtones", "notifications", "alarms", "podcasts", ".trash", "dcim", "pictures", "movies"}
+    album_dirs = []
+    seen = 0
+    for r_dir, dirs, fnames in os.walk(root_folder):
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d.lower() not in skip_dirs]
+        seen += 1
+        if progress_cb and seen % 3 == 1:
+            GLib.idle_add(progress_cb, -1.0, f"Finding folders ({seen} checked): {os.path.basename(r_dir) or root_folder}...")
         audio_files = [os.path.join(r_dir, fn) for fn in sorted(fnames) if os.path.splitext(fn)[1].lower() in AUDIO_EXTS]
-        if len(audio_files) < 2:
-            continue
+        if len(audio_files) >= 2:
+            album_dirs.append((r_dir, audio_files))
+
+    broken = []
+    total = len(album_dirs)
+    for idx, (r_dir, audio_files) in enumerate(album_dirs, 1):
+        if progress_cb:
+            GLib.idle_add(progress_cb, idx / max(1, total), f"Checking album {idx}/{total}: {os.path.basename(r_dir)}...")
+        sample = audio_files if len(audio_files) <= 6 else (audio_files[:3] + audio_files[-3:])
         artists, album_artists, albums = [], set(), set()
-        for fp in audio_files:
-            p = subprocess.run(["ffprobe", "-v", "quiet", "-show_entries", "format_tags=artist,album_artist,album", "-of", "json", fp], capture_output=True, text=True)
-            try:
-                tags = {k.lower(): v.strip() for k, v in json.loads(p.stdout or "{}").get("format", {}).get("tags", {}).items() if v}
-            except Exception:
-                tags = {}
-            if tags.get("artist"):
-                artists.append(tags["artist"])
-            if tags.get("album_artist"):
-                album_artists.add(tags["album_artist"])
-            if tags.get("album"):
-                albums.add(tags["album"])
+        for fp in sample:
+            tags = read_fast_tags(fp)
+            if tags.get("artist"): artists.append(tags["artist"])
+            if tags.get("album_artist"): album_artists.add(tags["album_artist"])
+            if tags.get("album"): albums.add(tags["album"])
         unique_artists = set(a.lower() for a in artists)
         if len(unique_artists) > 1 or len(album_artists) != 1:
             if len(album_artists) == 1:
@@ -289,7 +340,7 @@ def rip_cd_mp3(out_dir, artist, album, join_seamless=False, progress_cb=None):
 
 class QuickNSimpleAudio(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="QuickNSimpleAudio v1.0 — Easy Recorder, Trimmer & Split-Album Phone/CD Tag Fixer")
+        super().__init__(application=app, title="QuickNSimpleAudio v1.2 — Easy Recorder, Trimmer & Split-Album Phone/CD Tag Fixer")
         self.set_default_size(1140, 740)
         self.high_contrast = False
         self.speech_proc = None
@@ -488,6 +539,11 @@ class QuickNSimpleAudio(Gtk.ApplicationWindow):
         )
         sw4.add(gl); nb.append_page(sw4, Gtk.Label(label="4. Beginner Guide"))
 
+        self.prog_bar = Gtk.ProgressBar()
+        self.prog_bar.set_show_text(True)
+        self.prog_bar.set_text("Idle")
+        outer.pack_start(self.prog_bar, False, False, 0)
+
         self.status_lbl = Gtk.Label(label="Ready — Click 'Detect Phone / SD Card' or 'Scan for Split Albums' to find & fix broken CD tags.", xalign=0)
         self.status_lbl.get_style_context().add_class("status-bar")
         outer.pack_start(self.status_lbl, False, False, 0)
@@ -523,18 +579,28 @@ class QuickNSimpleAudio(Gtk.ApplicationWindow):
             self.status_lbl.set_text(f"Selected {sel[0]}: {sel[1]}")
         dlg.destroy()
 
+    def _update_prog(self, frac, msg):
+        if frac < 0:
+            self.prog_bar.pulse()
+        else:
+            self.prog_bar.set_fraction(max(0.0, min(1.0, frac)))
+        self.prog_bar.set_text(msg[:70])
+        self.status_lbl.set_text(msg)
+
     def _on_scan_albums(self, _b):
         root = self.scan_dir_ent.get_text().strip()
         if not root or not os.path.isdir(root):
             self._info("Invalid Folder", "Pick a valid Music, Phone, or SD card folder first.")
             return
         self.album_store.clear()
-        self.status_lbl.set_text("Scanning folders for split albums and missing Album Artist tags...")
+        self._update_prog(-1.0, "Starting scan...")
         def _work():
-            res = scan_broken_albums(root)
+            res = scan_broken_albums(root, self._update_prog)
             def _done():
                 for folder, art, alb, cnt, reason in res:
                     self.album_store.append([True, folder, art, alb, cnt, reason])
+                self.prog_bar.set_fraction(1.0)
+                self.prog_bar.set_text(f"Done — {len(res)} album(s) found")
                 self.status_lbl.set_text(f"Scan complete: found {len(res)} album folder(s) needing tag repair.")
             GLib.idle_add(_done)
         threading.Thread(target=_work, daemon=True).start()
