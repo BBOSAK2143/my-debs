@@ -157,7 +157,7 @@ def build_roku_ffmpeg_args(input_path, english_only=True, aspect_mode="16:9"):
     max_kbps = int(target_kbps * 1.25)
     buf_kbps = int(target_kbps * 2.0)
     hw = detect_hw()
-    v_args = (["-c:v", "h264_vaapi", "-rc_mode", "VBR", "-b:v", f"{target_kbps}k"] if hw == "vaapi"
+    v_args = (["-c:v", "h264_vaapi", "-b:v", f"{target_kbps}k"] if hw == "vaapi"
               else ["-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast", "-crf", "25"])
     return [
         *audio_map,
