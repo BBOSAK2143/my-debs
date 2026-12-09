@@ -1,0 +1,251 @@
+Package: deb-inspector
+Version: 1.5
+Architecture: all
+Maintainer: BBOSAK2143 <bbosak2143@github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, pkexec | policykit-1
+Filename: ./deb-inspector_1.5_all.deb
+Size: 5376
+MD5sum: bd69707b1aa922fe74a785dba561346f
+SHA1: ae591d5815d0e6948e532e0efb8c10f49594aa96
+SHA256: 272edde9325a28c9e2a99fb6139f8b8f34736fa2a6fff58528c7242250b0ff1e
+Section: utils
+Priority: optional
+Description: Deb Inspector - Safe .deb Viewer, Installer & 1-Click Uninstaller
+ Inspect .deb package metadata, scripts, desktop targets, install/upgrade, or cleanly uninstall packages across all Ubuntu, Debian, and Linux Mint versions.
+
+Package: drive-mounter
+Version: 2.0
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, ntfs-3g, exfatprogs, e2fsprogs, parted, smartmontools, psmisc
+Filename: ./drive-mounter_2.0_all.deb
+Size: 9756
+MD5sum: 9e951ce1304c2a8bbf67eed7ef237afe
+SHA1: 37ccf3494d70082c2e3caca8f0e63b2329f43352
+SHA256: f692399dae5a6ac3cf3b56b2ce8b111c3f6f8172df2afeaaa17e8a4799b373f0
+Section: utils
+Priority: optional
+Description: Drive Mounter & Large-Drive Doctor for Ubuntu & Linux Mint
+
+Package: gimp-photoshop-pro-suite
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gimp
+Recommends: gimp-gmic, gimp-plugin-registry, darktable
+Filename: ./gimp-photoshop-pro-suite_1.0_all.deb
+Size: 6168
+MD5sum: d68e548db68e317585b42ca09cb7dd88
+SHA1: 0bec0913b53a75f2b8538ecd4e04f5c06c41d598
+SHA256: 8a532e4b8a7cd5955f3de17a5c17524fd502c0d30a84287b6b4f88c176551b59
+Section: graphics
+Priority: optional
+Description: GIMP Photoshop-Ready Pro Suite (G'MIC-Qt, Content-Aware Fill, Camera RAW & Single-Window Dark UI)
+
+Package: laptop-typing-guard
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0
+Filename: ./laptop-typing-guard_1.0_all.deb
+Size: 4048
+MD5sum: fa41b313fc20f8559b2d5da180e0795f
+SHA1: bcf150818af39545758c5daae338c1c805ecc715
+SHA256: dbbbdb0dfd035b7e5a558f159dd66c11e062e13542db2988e5d534bf11a98aae
+Section: utils
+Priority: optional
+Description: Laptop Typing & Palm-Erase Guard (Stops Touchpad Cursor Jumps While Typing)
+
+Package: libreoffice-windows-ready
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, libreoffice, fonts-crosextra-carlito, fonts-crosextra-caladea, fonts-liberation, hunspell-en-us
+Filename: ./libreoffice-windows-ready_1.0_all.deb
+Size: 5366
+MD5sum: 40c05877141346296db0220034b1c219
+SHA1: 724bbe9639e91bb22f310a3a896d812f6008ae98
+SHA256: ddae37f0091bd8c04d5f98d798cb2224cc9557370b2e0298c5ff531fd2776ff7
+Section: editors
+Priority: optional
+Description: LibreOffice Windows-Ready Makeover (Ribbon UI, .docx/.xlsx/.pptx & Fonts)
+
+Package: nemo-default-switcher
+Version: 2.0
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, nemo, plocate
+Filename: ./nemo-default-switcher_2.0_all.deb
+Size: 8470
+MD5sum: 699a03db5ecb10b72a11d34d585cba01
+SHA1: f2c30abd22d8e9b4b242478469703944871bb07c
+SHA256: 0dafb70038cc25ae402c1adc54e5ce19391a96fc8066a1c4b507c110cf2abdef
+Section: utils
+Priority: optional
+Description: Nemo Default File Manager Switcher & Instant SSD Search Cure
+
+Package: quicknsimple-3d
+Version: 1.1
+Architecture: all
+Maintainer: BBOSAK2143 <bbosak2143@github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-cairo
+Recommends: speech-dispatcher, espeak-ng
+Filename: ./quicknsimple-3d_1.1_all.deb
+Size: 19504
+MD5sum: 376570ec8de706041252ef0b9f93b357
+SHA1: ec0c34947acf5f02d3506d1b3a2ce58f616c30d2
+SHA256: 9f13145e31d935844597a02078c3a08a9fbd865767423fd72cb8b62c8247c6ee
+Section: graphics
+Priority: optional
+Description: QuickNSimple3D - Effortless 3D builder & 3D-printer STL maker for everyone
+ Build 3D shapes (Box, Cylinder, Ball, Cone, Pyramid) and 3D Nameplates/Keychains with
+ simple millimeter sliders, live shaded 3D preview, Read Aloud, High Contrast, and .STL/.OBJ export.
+
+Package: quicknsimple-audio
+Version: 2.7
+Architecture: all
+Maintainer: BBOSAK2143 <bbosak2143@github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg
+Recommends: speech-dispatcher, espeak-ng, pulseaudio-utils
+Filename: ./quicknsimple-audio_2.7_all.deb
+Size: 27782
+MD5sum: 6d75b368f8d7fa4d6b6356ca8d614dee
+SHA1: a92257324682873e8db8f76aed6e987c63403049
+SHA256: bd684e5a206a62ee598c3184b240537bee731fea086143c722eae2073ded7eb4
+Section: sound
+Priority: optional
+Description: QuickNSimpleAudio - Easy Recorder, Gapless CD Ripper & Split-Album Phone/CD Tag Fixer
+ Checks every track in every album folder (catching mid-disc Double-CD orphans & Unknown Artist tracks).
+
+Package: quicknsimple-office
+Version: 1.1
+Architecture: all
+Maintainer: BBOSAK2143 <bbosak2143@github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-cairo, python3-pil
+Recommends: speech-dispatcher, espeak-ng, poppler-utils
+Filename: ./quicknsimple-office_1.4_all.deb
+Size: 25490
+MD5sum: 4ce6994dd12efbfa15a085c398272c17
+SHA1: f98ef344c249c6055a1ab9c89a5b0a76702d53e8
+SHA256: 8f70360729e62b8a0fa478a0aa68c69bab5da7ea3801495dc2d03dfb71ad87c1
+Section: office
+Priority: optional
+Description: QuickNSimpleOffice - Effortless all-in-one office suite for all ages & abilities
+ Write documents, track auto-total budgets, build slideshows, draw, and merge PDFs.
+ Exports native Word (.docx), Excel (.xlsx), PowerPoint (.pptx), LibreOffice (.odt/.ods/.odp), and PDF.
+
+Package: quicknsimple-photo
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <bbosak2143@github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-pil
+Recommends: speech-dispatcher, espeak-ng
+Filename: ./quicknsimple-photo_1.0_all.deb
+Size: 13282
+MD5sum: 7c9c11907c1426438533ad73927f79ec
+SHA1: 5a1abf67921f0a440dec1435e815833c18ae18c2
+SHA256: 0f582fe9bf6c990be321cfcb6a5515e569e1568c9a4e914f6b8e68ae1b54f040
+Section: graphics
+Priority: optional
+Description: QuickNSimplePhoto - Effortless photo editor for everyone (Zero GIMP clutter)
+ Auto-Brighten & Color Fix, Easy Drag-Crop, Email/Print Resize presets, Big Text Captions,
+ Rotate, Flip, Undo, Read Aloud, High Contrast mode, and JPG/PNG/PDF saving.
+
+Package: quicknsimple-video
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <bbosak2143@github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg
+Recommends: speech-dispatcher, espeak-ng
+Filename: ./quicknsimple-video_1.0_all.deb
+Size: 13936
+MD5sum: 276a0027480ea8f36c015adc77852af1
+SHA1: be5d0a69e644cc3fea71bddeb1fb2d478686535e
+SHA256: fc84f80bc96cf30de4eb1f2dfbd4f32a37a2ab6383e9e4020b276ffa7eb9f2f2
+Section: video
+Priority: optional
+Description: QuickNSimpleVideo - Effortless 2-part movie joiner, trimmer & video helper
+ Join 2-part movies in seconds, trim start/end times, rotate sideways phone videos,
+ and extract MP3 audio with Read Aloud, High Contrast mode, and zero timeline clutter.
+
+Package: safe-uninstaller
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <bbosak2143@github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, policykit-1
+Recommends: speech-dispatcher, espeak-ng
+Filename: ./safe-uninstaller_1.0_all.deb
+Size: 12116
+MD5sum: 679d1e1ec66f37c93c2b84c2b44ae6aa
+SHA1: bc8354b949eca3b5e4b32cbed000e4d21abefc7a
+SHA256: 167d9d67e2094c4101d3524574c1d11ef4fa30d637af8fe65d35e38bbe075232
+Section: utils
+Priority: optional
+Description: SafeUninstaller - Pushbutton-Style Safe Program Remover for Ubuntu & Linux Mint
+ Protects essential OS files and shared dependencies with a dry-run safety shield before removing any app.
+
+Package: ubuntu-repo-manager
+Version: 1.1
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, software-properties-common, curl, gnupg, ca-certificates
+Filename: ./ubuntu-repo-manager_1.1_all.deb
+Size: 8780
+MD5sum: b2588feddc24a67d449e1248ad51cd9e
+SHA1: 61062d437c4c46327b02bed16198ab7d43c3edb6
+SHA256: 534709cdec660f9ab404fa84156cd65e67b979e7417565a9132eca39a5a5c94d
+Section: admin
+Priority: optional
+Description: Ubuntu Repo & PPA Manager (Modern repogen Replacement)
+
+Package: ubuntu-upgrade-doctor
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, update-manager-core
+Filename: ./ubuntu-upgrade-doctor_1.0_all.deb
+Size: 7520
+MD5sum: 081d035b9d6ab284b2f14e2bbce8b81f
+SHA1: c0388ce6e1ab1d5df98cca0d27f7e8e1679b9bff
+SHA256: 0e8167fc4fb4b6c456e38c1f4286acd0b22bdf40ccf682c778e0172f6635c97f
+Section: admin
+Priority: optional
+Description: Ubuntu Release Upgrade Doctor (Fixes Vanishing Upgrade Button)
+
+Package: videos-to-roku-fullscreen
+Version: 7.8
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg, handbrake-cli, lsdvd, eject
+Filename: ./videos-to-roku-fullscreen_7.8_all.deb
+Size: 55642
+MD5sum: 801cfbda0f9ff0aad7f6e63c5a597298
+SHA1: 79bfc51077252b4e9fc0c6d9624d912ea34cb640
+SHA256: 821a78bfb0b971cca0e21647481774d822d0ac5c5686abc1c1248201b527cc09
+Section: video
+Priority: optional
+Description: Unified DVD & Video Organizer + Fast Roku Fullscreen Converter
+ Automatically distinguishes Movies (such as "The Designer") from TV Series
+ episodes, organizes via TVMaze, routes all videos straight to Roku_Step2,
+ and converts in a single fast pass with automatic black-bar cropdetect.
+
+Package: walenty-walewski-3d-icons
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
+Recommends: gnome-icon-theme, adwaita-icon-theme
+Conflicts: sky-blue-gnome-icons
+Replaces: sky-blue-gnome-icons
+Filename: ./walenty-walewski-3d-icons_1.0_all.deb
+Size: 26289740
+MD5sum: cace4c77d7dc19c257c17628e37b3752
+SHA1: e02c04a2891b45ec10a49344a7b5b3fd557cbd55
+SHA256: a4f078e823996b73a247cd4e6368158a681e5e014617bd54458a7a32bf111736
+Section: x11
+Priority: optional
+Description: Walenty Walewski 3D Icons (Sky-Blue Dimensional Classic, 2013)
+ Handcrafted dimensional 3D sky-blue icon theme originally created and
+ registered by Walenty Walewski in 2013. Dedicated to the original artist
+ and maintained with repaired symlinks for modern Ubuntu, Linux Mint,
+ GNOME Flashback, and Cinnamon desktops.
+
