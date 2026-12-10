@@ -169,16 +169,16 @@ Description: QuickNSimpleVideo - Effortless 2-part movie joiner, trimmer & video
  and extract MP3 audio with Read Aloud, High Contrast mode, and zero timeline clutter.
 
 Package: safe-uninstaller
-Version: 1.0
+Version: 1.5
 Architecture: all
 Maintainer: BBOSAK2143 <bbosak2143@github.com>
-Depends: python3, python3-gi, gir1.2-gtk-3.0, policykit-1
+Depends: pkexec | policykit-1, python3, python3-gi, gir1.2-gtk-3.0
 Recommends: speech-dispatcher, espeak-ng
-Filename: ./safe-uninstaller_1.0_all.deb
-Size: 12116
-MD5sum: 679d1e1ec66f37c93c2b84c2b44ae6aa
-SHA1: bc8354b949eca3b5e4b32cbed000e4d21abefc7a
-SHA256: 167d9d67e2094c4101d3524574c1d11ef4fa30d637af8fe65d35e38bbe075232
+Filename: ./safe-uninstaller_1.5_all.deb
+Size: 6672
+MD5sum: c0a46d69663accef10079f012ef09920
+SHA1: 84e8d085c7e769e0bc3407e3ea0a45522e9e6515
+SHA256: 45e9e04f7d1e0b8036fccfca162b88b06dade73a062f357a5c6d3c643ee626e1
 Section: utils
 Priority: optional
 Description: SafeUninstaller - Pushbutton-Style Safe Program Remover for Ubuntu & Linux Mint
