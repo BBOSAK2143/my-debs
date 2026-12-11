@@ -1,3 +1,20 @@
+Package: compiz-complete-3d
+Version: 1.0
+Architecture: all
+Maintainer: BBOSAK2143 <bbosak2143@github.com>
+Depends: compiz, compiz-core, compiz-gnome, compiz-plugins, compiz-plugins-default, compiz-plugins-extra, compiz-plugins-main, compiz-plugins-main-default, compizconfig-settings-manager, python3-compizconfig, dconf-cli
+Filename: ./compiz-complete-3d_1.0_all.deb
+Size: 2540
+MD5sum: fc7a90865cae9bdd3f6ffe4fa846fab5
+SHA1: f19a7f9ab6010b0d41dbfcf849fee1353f37fff2
+SHA256: 24a06b751817d1b4354da8b8a5aa9e02b62d5d809675061ab4d73322a69f77e1
+Section: x11
+Priority: optional
+Description: Complete Pre-Configured Compiz 3D Suite (All Plugins + BBOSAK2143 Presets)
+ Installs the entire Compiz 3D plugin ecosystem (main, extra, default, GNOME
+ integration, and CCSM) with BBOSAK2143's proven 3D settings pre-loaded so
+ users never get stuck with missing Compiz plugins or broken defaults.
+
 Package: deb-inspector
 Version: 1.5
 Architecture: all
