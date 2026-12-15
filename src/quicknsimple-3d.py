@@ -10,7 +10,6 @@ SAVE_DIR = os.path.expanduser("~/Documents/QuickNSimple3D")
 os.makedirs(SAVE_DIR, exist_ok=True)
 
 CSS_NORMAL = b"""
-box button, grid button, notebook button, scrolledwindow button { padding: 8px 13px; border-radius: 8px; font-weight: 600; }
 .big-title { font-size: 18px; font-weight: 700; }
 .status-bar { font-size: 15px; font-weight: 600; padding: 6px; }
 """
@@ -18,7 +17,6 @@ box button, grid button, notebook button, scrolledwindow button { padding: 8px 1
 CSS_HIGH_CONTRAST = b"""
 window, box, notebook, scrolledwindow { background-color: #0b0d12; color: #ffffff; font-size: 18px; }
 entry, combobox, spinbutton, treeview { background-color: #141821; color: #ffeb3b; font-size: 18px; }
-button { background: #1f2636; color: #ffffff; border: 2px solid #ffeb3b; padding: 11px 16px; border-radius: 10px; font-size: 16px; font-weight: 700; }
 button.suggested-action { background: #ffeb3b; color: #000000; }
 label { color: #ffffff; font-size: 17px; }
 .big-title { font-size: 22px; font-weight: 800; color: #ffeb3b; }
