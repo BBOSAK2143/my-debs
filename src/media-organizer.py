@@ -279,14 +279,19 @@ class MediaOrganizerWindow(Gtk.ApplicationWindow):
         self.scan_btn.connect("clicked", self._on_scan)
         self.include_sub_check = Gtk.CheckButton(label="Include subfolders")
         self.include_sub_check.set_active(True)
+        self.select_all_check = Gtk.CheckButton(label="Select / Unselect All")
+        self.select_all_check.set_active(True)
+        self.select_all_check.connect("toggled", self._on_toggle_all)
         scan_row.pack_start(self.scan_btn, False, False, 0)
         scan_row.pack_start(self.include_sub_check, False, False, 0)
+        scan_row.pack_start(self.select_all_check, False, False, 0)
         root.pack_start(scan_row, False, False, 0)
 
-        # Preview TreeView
-        # Columns: Checked, Current File, New Organized Path, Roku Step Compatibility
-        self.store = Gtk.ListStore(bool, str, str, str)
+        # Preview TreeView (TreeStore: Season parents + Episode children)
+        # Columns: Checked, Current File / Season Group, New Organized Path, Roku Step Compatibility, plan_rows index
+        self.store = Gtk.TreeStore(bool, str, str, str, int)
         self.tree = Gtk.TreeView(model=self.store)
+        self.tree.set_enable_tree_lines(True)
 
         toggle_renderer = Gtk.CellRendererToggle()
         toggle_renderer.connect("toggled", self._on_toggle_row)
@@ -381,7 +386,33 @@ class MediaOrganizerWindow(Gtk.ApplicationWindow):
 
     def _on_toggle_row(self, _cell, path_str):
         it = self.store.get_iter(path_str)
-        self.store[it][0] = not self.store[it][0]
+        new_val = not self.store[it][0]
+        self.store[it][0] = new_val
+        child = self.store.iter_children(it)
+        while child:
+            self.store[child][0] = new_val
+            child = self.store.iter_next(child)
+        parent = self.store.iter_parent(it)
+        if parent:
+            any_checked = False
+            c = self.store.iter_children(parent)
+            while c:
+                if self.store[c][0]:
+                    any_checked = True
+                    break
+                c = self.store.iter_next(c)
+            self.store[parent][0] = any_checked
+
+    def _on_toggle_all(self, btn):
+        state = btn.get_active()
+        def _set_recursive(it):
+            while it:
+                self.store[it][0] = state
+                child = self.store.iter_children(it)
+                if child:
+                    _set_recursive(child)
+                it = self.store.iter_next(it)
+        _set_recursive(self.store.get_iter_first())
 
     def _on_scan(self, _btn):
         src_dir = self.src_entry.get_text().strip()
@@ -420,44 +451,86 @@ class MediaOrganizerWindow(Gtk.ApplicationWindow):
                     if os.path.isfile(full) and not fn.startswith(".") and os.path.splitext(fn)[1].lower() in VIDEO_EXTS:
                         files.append(full)
 
+            series_dirs = set()
+            dir_ep_counts = {}
+            for fp in files:
+                d = os.path.dirname(fp)
+                if re.search(r"(?:^|[\W_])(season|series|saison|staffel)[\s._-]*\d+", os.path.basename(d), re.I):
+                    series_dirs.add(d)
+                    if os.path.abspath(os.path.dirname(d)) != os.path.abspath(src_dir):
+                        series_dirs.add(os.path.dirname(d))
+                if parse_episode_filename(fp)[2] is not None:
+                    dir_ep_counts[d] = dir_ep_counts.get(d, 0) + 1
+            for d, cnt in dir_ep_counts.items():
+                if cnt >= 2 and os.path.abspath(d) != os.path.abspath(src_dir):
+                    series_dirs.add(d)
+
+            def _in_series_dir(filepath):
+                cur = os.path.dirname(filepath)
+                while cur and len(cur) >= len(src_dir):
+                    if cur in series_dirs:
+                        return True
+                    nxt = os.path.dirname(cur)
+                    if nxt == cur:
+                        break
+                    cur = nxt
+                return False
+
             rows = []
             if mode == "movie":
                 for fp in files:
-                    if parse_episode_filename(fp)[2] is not None: continue
+                    if _in_series_dir(fp) or parse_episode_filename(fp)[2] is not None: continue
                     ext = os.path.splitext(fp)[1].lower()
-                    roku_tag = ("⚠ Burned-In Subs (Cannot Remove) -> " if re.search(r"(?:^|[\W_])(vostfr|fastsub|hardsub|korsub|subfrench|hc)(?:$|[\W_])", os.path.basename(fp), re.I) else "") + probe_roku_step(fp)
+                    roku_tag = ("\u26a0 Burned-In Subs (Cannot Remove) -> " if re.search(r"(?:^|[\W_])(vostfr|fastsub|hardsub|korsub|subfrench|hc)(?:$|[\W_])", os.path.basename(fp), re.I) else "") + probe_roku_step(fp)
                     sub = "Roku_Step2"
                     mv = sanitize_filename(override_show) if override_show else parse_movie_filename(fp)
                     new_name = f"{mv}{ext}"
                     rel_target = os.path.join(sub, new_name) if auto_roku else new_name
                     rows.append((fp, os.path.basename(fp), rel_target, roku_tag, "__MOVIE__", os.path.expanduser("~/Videos/Movies")))
             elif mode == "single":
-                tvm_c = {}
+                ep_items = []
+                show_counts = {}
                 for fp in files:
+                    if _in_series_dir(fp): continue
+                    sh_guess, s_num, e_num, raw_title = parse_episode_filename(fp, fallback_show=override_show)
+                    if e_num is None: continue
+                    base_k = re.sub(r"\b(?:19|20)\d{2}\b", "", (override_show or sh_guess or "")).strip().lower()
+                    key = re.sub(r"[^a-z0-9]+", "", base_k)
+                    show_counts[key] = show_counts.get(key, 0) + 1
+                    ep_items.append((fp, sh_guess, s_num, e_num, raw_title, key))
+                tvm_c = {}
+                seen_single_eps = set()
+                for fp, sh_guess, s_num, e_num, raw_title, key in ep_items:
+                    if not override_show and show_counts.get(key, 0) >= 3:
+                        continue
+                    ep_uid = (key, int(s_num), int(e_num))
+                    if ep_uid in seen_single_eps:
+                        continue
+                    seen_single_eps.add(ep_uid)
                     ext = os.path.splitext(fp)[1].lower()
                     roku_tag = ("⚠ Burned-In Subs (Cannot Remove) -> " if re.search(r"(?:^|[\W_])(vostfr|fastsub|hardsub|korsub|subfrench|hc)(?:$|[\W_])", os.path.basename(fp), re.I) else "") + probe_roku_step(fp)
                     sub = "Roku_Step2"
-                    sh_guess, s_num, e_num, raw_title = parse_episode_filename(fp, fallback_show=override_show)
-                    if e_num is not None:
-                        q_sh = re.sub(r"\b(?:19|20)\d{2}\b", "", (override_show or sh_guess or "")).strip()
-                        if do_lookup and q_sh and q_sh.lower() not in tvm_c: tvm_c[q_sh.lower()] = lookup_tvmaze_episodes(q_sh)
-                        o_sh, e_mp = tvm_c.get(q_sh.lower(), (None, {}))
-                        use_o = o_sh if (o_sh and q_sh and (q_sh.lower() in o_sh.lower() or o_sh.lower() in q_sh.lower())) else q_sh
-                        f_sh = fix_acronyms(sanitize_filename(override_show or use_o))
-                        ep_t = sanitize_filename(e_mp.get((s_num, e_num)) or raw_title or "")
-                        new_name = f"{f_sh} S{s_num}E{e_num:02d} {ep_t}{ext}".strip().replace("  ", " ")
-                        rows.append((fp, os.path.basename(fp), os.path.join(sub, new_name) if auto_roku else new_name, roku_tag, "__SINGLE__", os.path.expanduser("~/Videos/Single_Episodes")))
-                    else:
-                        continue
+                    q_sh = re.sub(r"\b(?:19|20)\d{2}\b", "", (override_show or sh_guess or "")).strip()
+                    if do_lookup and q_sh and q_sh.lower() not in tvm_c: tvm_c[q_sh.lower()] = lookup_tvmaze_episodes(q_sh)
+                    o_sh, e_mp = tvm_c.get(q_sh.lower(), (None, {}))
+                    use_o = o_sh if (o_sh and q_sh and (q_sh.lower() in o_sh.lower() or o_sh.lower() in q_sh.lower())) else q_sh
+                    f_sh = fix_acronyms(sanitize_filename(override_show or use_o))
+                    ep_t = sanitize_filename(e_mp.get((s_num, e_num)) or raw_title or "")
+                    new_name = f"{f_sh} S{s_num}E{e_num:02d} {ep_t}{ext}".strip().replace("  ", " ")
+                    rows.append((fp, os.path.basename(fp), os.path.join(sub, new_name) if auto_roku else new_name, roku_tag, "__SINGLE__", os.path.expanduser("~/Videos/Single_Episodes")))
             else:
-                parsed = []
+                raw_parsed = []
                 guessed_shows = {}
                 for fp in files:
                     sh_guess, s_num, e_num, raw_title = parse_episode_filename(fp, fallback_show=override_show)
                     if e_num is None: continue
                     sh_guess = re.sub(r"\b(?:19|20)\d{2}\b","",sh_guess).strip()
                     if sh_guess: guessed_shows[sh_guess] = guessed_shows.get(sh_guess, 0) + 1
-                    parsed.append((fp, sh_guess, s_num, e_num, raw_title))
+                    raw_parsed.append((fp, sh_guess, s_num, e_num, raw_title))
+                parsed = [item for item in raw_parsed if override_show or not item[1] or guessed_shows.get(item[1], 0) >= 3]
+                if not parsed:
+                    parsed = raw_parsed
+                guessed_shows = {k: v for k, v in guessed_shows.items() if override_show or v >= 3} or guessed_shows
                 primary_show = override_show or (max(guessed_shows.items(), key=lambda kv: kv[1])[0] if guessed_shows else "") or clean_show_guess(os.path.basename(src_dir)) or "Unknown Series"
                 official_show, ep_map = (lookup_tvmaze_episodes(re.sub(r"\b(?:19|20)\d{2}\b","",primary_show).strip()) if do_lookup else (None, {}))
                 final_show = fix_acronyms(sanitize_filename(override_show or official_show or primary_show))
@@ -477,9 +550,26 @@ class MediaOrganizerWindow(Gtk.ApplicationWindow):
                     rows.append((fp, os.path.basename(fp), rel_target, roku_tag, final_show, f"Season {s_num:02d}"))
 
             def _finish():
+                self.select_all_check.handler_block_by_func(self._on_toggle_all)
+                self.select_all_check.set_active(True)
+                self.select_all_check.handler_unblock_by_func(self._on_toggle_all)
                 self.plan_rows = rows
-                for _fp, old_b, rel_t, r_tag, _sh, _se in rows:
-                    self.store.append(["Burned-In Subs" not in r_tag, old_b, rel_t, r_tag])
+                if mode == "series" and rows:
+                    season_groups = {}
+                    for idx, r in enumerate(rows):
+                        se_key = r[5] if r[5].startswith("Season ") else "Other / Movies"
+                        season_groups.setdefault(se_key, []).append((idx, r))
+                    for se_key in sorted(season_groups.keys()):
+                        items = season_groups[se_key]
+                        sh_title = items[0][1][4] if items[0][1][4] not in ("__MOVIE__", "__SINGLE__") else ""
+                        label = f"{sh_title} — {se_key} ({len(items)} episodes)" if sh_title else f"{se_key} ({len(items)} episodes)"
+                        any_ok = any("Burned-In Subs" not in r[3] for _, r in items)
+                        p_it = self.store.append(None, [any_ok, label, f"Click arrow to expand {se_key}", "", -1])
+                        for idx, (_fp, old_b, rel_t, r_tag, _sh, _se) in items:
+                            self.store.append(p_it, ["Burned-In Subs" not in r_tag, old_b, rel_t, r_tag, idx])
+                else:
+                    for idx, (_fp, old_b, rel_t, r_tag, _sh, _se) in enumerate(rows):
+                        self.store.append(None, ["Burned-In Subs" not in r_tag, old_b, rel_t, r_tag, idx])
                 self.scan_btn.set_sensitive(True)
                 self.apply_btn.set_sensitive(len(rows) > 0)
                 s1_cnt = sum(1 for r in rows if "Step 1" in r[3])
@@ -497,7 +587,17 @@ class MediaOrganizerWindow(Gtk.ApplicationWindow):
 
     def _on_apply(self, _btn):
         dst_root = os.path.expanduser("~/Videos") if self.auto_roku_check.get_active() else (self.dst_entry.get_text().strip() or os.path.expanduser("~/Videos/Organized_Series"))
-        tasks = [(self.plan_rows[idx][0], row[2], self.plan_rows[idx][4], self.plan_rows[idx][5]) for idx, row in enumerate(self.store) if row[0]]
+        tasks = []
+        def _collect_checked(it):
+            while it:
+                p_idx = self.store[it][4]
+                if p_idx >= 0 and self.store[it][0]:
+                    tasks.append((self.plan_rows[p_idx][0], self.store[it][2], self.plan_rows[p_idx][4], self.plan_rows[p_idx][5]))
+                child = self.store.iter_children(it)
+                if child:
+                    _collect_checked(child)
+                it = self.store.iter_next(it)
+        _collect_checked(self.store.get_iter_first())
         if not tasks: return
         hs_files = [os.path.basename(t[0]) for t in tasks if any(r[0]==t[0] and "Burned-In Subs" in r[3] for r in self.plan_rows)]
         if hs_files:

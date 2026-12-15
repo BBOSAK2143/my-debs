@@ -218,10 +218,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg, handbrake-cli, lsdvd, eject
 Filename: ./videos-to-roku-fullscreen_7.8_all.deb
-Size: 55040
-MD5sum: 6caa63e7859b189ce5659427b5a9c1c0
-SHA1: 2640bc8089140bbf9fb1e3f5aae659347f604dee
-SHA256: aedeb76c958cc0f2721c72c50229ea9ae150f572195585d8450d647967f33893
+Size: 55984
+MD5sum: da1c552a3972c5273e041a785940908f
+SHA1: 57ac5609dc67a825584b57377a4c0f442eeb549c
+SHA256: 240e642c6ce8d8371959facf5a6e06178a536043890151b0e0e29fe61b247374
 Section: video
 Priority: optional
 Description: Unified DVD & Video Organizer + Fast Roku Fullscreen Converter
