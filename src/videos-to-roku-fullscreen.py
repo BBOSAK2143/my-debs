@@ -274,6 +274,10 @@ def scan_bluray_handbrake(dev):
 class RokuWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Roku Fullscreen Converter v7.7")
+        _hb = Gtk.HeaderBar(show_close_button=True)
+        _hb.set_decoration_layout("menu:minimize,maximize,close")
+        _hb.set_title("Roku Fullscreen Converter v7.7")
+        self.set_titlebar(_hb)
         self.set_default_size(780, 700)
         self.step1_items = []
         self.step2_items = []

@@ -4,10 +4,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, pkexec | policykit-1
 Filename: ./deb-inspector_1.5_all.deb
-Size: 5376
-MD5sum: bd69707b1aa922fe74a785dba561346f
-SHA1: ae591d5815d0e6948e532e0efb8c10f49594aa96
-SHA256: 272edde9325a28c9e2a99fb6139f8b8f34736fa2a6fff58528c7242250b0ff1e
+Size: 5456
+MD5sum: cdf3351d7d4c1133494f6bfd6bf1ba45
+SHA1: 2499a1b4b878541a7e854ae64e0b3c92ba73b5da
+SHA256: b0836de33ef982976a8161e5036df3eb44424f07f89cf9ac410fa3415e961eb5
 Section: utils
 Priority: optional
 Description: Deb Inspector - Safe .deb Viewer, Installer & 1-Click Uninstaller
@@ -91,10 +91,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-cairo
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./quicknsimple-3d_1.1_all.deb
-Size: 19504
-MD5sum: 376570ec8de706041252ef0b9f93b357
-SHA1: ec0c34947acf5f02d3506d1b3a2ce58f616c30d2
-SHA256: 9f13145e31d935844597a02078c3a08a9fbd865767423fd72cb8b62c8247c6ee
+Size: 19596
+MD5sum: 807214d4b2f569747e4488c1be48e92c
+SHA1: c6c53c1b8b74df9f2216f82c13ba903a08c20cbb
+SHA256: 43ce30ef55507655e47e3b6ca8863b053dc1959e61021012c5f4702d75066b71
 Section: graphics
 Priority: optional
 Description: QuickNSimple3D - Effortless 3D builder & 3D-printer STL maker for everyone
@@ -108,10 +108,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg
 Recommends: speech-dispatcher, espeak-ng, pulseaudio-utils
 Filename: ./quicknsimple-audio_2.7_all.deb
-Size: 27782
-MD5sum: 6d75b368f8d7fa4d6b6356ca8d614dee
-SHA1: a92257324682873e8db8f76aed6e987c63403049
-SHA256: bd684e5a206a62ee598c3184b240537bee731fea086143c722eae2073ded7eb4
+Size: 27866
+MD5sum: dfce618a5dd649a46baec6252a12e01b
+SHA1: cb85940486cfe5c4698be254a1e39c5e67874ad4
+SHA256: 7870ebf9bd942a1320bce4adfda457aa0ac0c5f52cd142499a40cc6c72a10209
 Section: sound
 Priority: optional
 Description: QuickNSimpleAudio - Easy Recorder, Gapless CD Ripper & Split-Album Phone/CD Tag Fixer
@@ -124,10 +124,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-cairo, python3-pil
 Recommends: speech-dispatcher, espeak-ng, poppler-utils
 Filename: ./quicknsimple-office_1.4_all.deb
-Size: 25490
-MD5sum: 4ce6994dd12efbfa15a085c398272c17
-SHA1: f98ef344c249c6055a1ab9c89a5b0a76702d53e8
-SHA256: 8f70360729e62b8a0fa478a0aa68c69bab5da7ea3801495dc2d03dfb71ad87c1
+Size: 25602
+MD5sum: 41bb044fe0a19ee5a0d91e182145a5b7
+SHA1: 8b5626814e839315cdd739ece6f61be3e9f04521
+SHA256: 7d3309b1238522a80816e464c86a71c4af47ac470bd219fac5394591f64936af
 Section: office
 Priority: optional
 Description: QuickNSimpleOffice - Effortless all-in-one office suite for all ages & abilities
@@ -141,10 +141,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-pil
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./quicknsimple-photo_1.0_all.deb
-Size: 13282
-MD5sum: 7c9c11907c1426438533ad73927f79ec
-SHA1: 5a1abf67921f0a440dec1435e815833c18ae18c2
-SHA256: 0f582fe9bf6c990be321cfcb6a5515e569e1568c9a4e914f6b8e68ae1b54f040
+Size: 13374
+MD5sum: 85de05b400d1016b16b0fb7695d3b52d
+SHA1: dc0717da9f6734e6bda8b7eeacaafa66e41089f5
+SHA256: 638f1f7bc9cf13bbab179cdc2d5e7e924d8921edc0b1a74124ef4a93f48ccaed
 Section: graphics
 Priority: optional
 Description: QuickNSimplePhoto - Effortless photo editor for everyone (Zero GIMP clutter)
@@ -158,10 +158,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./quicknsimple-video_1.0_all.deb
-Size: 13936
-MD5sum: 276a0027480ea8f36c015adc77852af1
-SHA1: be5d0a69e644cc3fea71bddeb1fb2d478686535e
-SHA256: fc84f80bc96cf30de4eb1f2dfbd4f32a37a2ab6383e9e4020b276ffa7eb9f2f2
+Size: 14020
+MD5sum: 2420443bb9906568b0dd5b873393808b
+SHA1: 9bef0af6866f93c6de4c16d9e86adf731c7315b3
+SHA256: 0d34eecb5c50719e6ab62cf8d253313fe85cb6f7656b2f708b4f8c189f61dca8
 Section: video
 Priority: optional
 Description: QuickNSimpleVideo - Effortless 2-part movie joiner, trimmer & video helper
@@ -175,10 +175,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: pkexec | policykit-1, python3, python3-gi, gir1.2-gtk-3.0
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./safe-uninstaller_1.5_all.deb
-Size: 6672
-MD5sum: c0a46d69663accef10079f012ef09920
-SHA1: 84e8d085c7e769e0bc3407e3ea0a45522e9e6515
-SHA256: 45e9e04f7d1e0b8036fccfca162b88b06dade73a062f357a5c6d3c643ee626e1
+Size: 6164
+MD5sum: d768480337e23d7b7f5ca623d3758ffd
+SHA1: 81cb8e232d79d5de5ae8fa86096af6abef6d9c85
+SHA256: 1547719a30278474ec480bbd48bd8b4829b0ef1a74affe6837eb212b7af5f629
 Section: utils
 Priority: optional
 Description: SafeUninstaller - Pushbutton-Style Safe Program Remover for Ubuntu & Linux Mint
@@ -218,10 +218,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg, handbrake-cli, lsdvd, eject
 Filename: ./videos-to-roku-fullscreen_7.8_all.deb
-Size: 55642
-MD5sum: 801cfbda0f9ff0aad7f6e63c5a597298
-SHA1: 79bfc51077252b4e9fc0c6d9624d912ea34cb640
-SHA256: 821a78bfb0b971cca0e21647481774d822d0ac5c5686abc1c1248201b527cc09
+Size: 55040
+MD5sum: 6caa63e7859b189ce5659427b5a9c1c0
+SHA1: 2640bc8089140bbf9fb1e3f5aae659347f604dee
+SHA256: aedeb76c958cc0f2721c72c50229ea9ae150f572195585d8450d647967f33893
 Section: video
 Priority: optional
 Description: Unified DVD & Video Organizer + Fast Roku Fullscreen Converter

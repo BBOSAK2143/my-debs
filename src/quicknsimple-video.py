@@ -77,6 +77,10 @@ def join_videos_smart(file_list, out_path, progress_cb=None):
 class QuickNSimpleVideo(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="QuickNSimpleVideo v1.0 — Easy 2-Part Movie Joiner, Trimmer & Audio Extractor")
+        _hb = Gtk.HeaderBar(show_close_button=True)
+        _hb.set_decoration_layout("menu:minimize,maximize,close")
+        _hb.set_title("QuickNSimpleVideo v1.0 — Easy 2-Part Movie Joiner, Trimmer & Audio Extractor")
+        self.set_titlebar(_hb)
         self.set_default_size(1080, 700)
         self.high_contrast = False
         self.speech_proc = None

@@ -44,6 +44,10 @@ _sys.excepthook = _bbosak_excepthook
 class DebInspector(Gtk.Window):
  def __init__(self, deb_path=None):
   super().__init__(title="Linux Desktop Tools .deb Package Inspector v1.4")
+  _hb = Gtk.HeaderBar(show_close_button=True)
+  _hb.set_decoration_layout("menu:minimize,maximize,close")
+  _hb.set_title("Linux Desktop Tools .deb Package Inspector v1.4")
+  self.set_titlebar(_hb)
   self.set_default_size(860, 640)
   self.set_border_width(10)
   self.deb_path = deb_path

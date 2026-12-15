@@ -212,6 +212,10 @@ class SlideShowWindow(Gtk.Window):
 class QuickNSimpleOffice(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="QuickNSimpleOffice v1.1 — Easy Office + MS & LibreOffice Export")
+        _hb = Gtk.HeaderBar(show_close_button=True)
+        _hb.set_decoration_layout("menu:minimize,maximize,close")
+        _hb.set_title("QuickNSimpleOffice v1.1 — Easy Office + MS & LibreOffice Export")
+        self.set_titlebar(_hb)
         self.set_default_size(1100, 730)
         self.high_contrast = False
         self.speech_proc = None

@@ -163,6 +163,10 @@ def lookup_tvmaze_episodes(show_query):
 class MediaOrganizerWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Media Organizer & Roku Router v2.1")
+        _hb = Gtk.HeaderBar(show_close_button=True)
+        _hb.set_decoration_layout("menu:minimize,maximize,close")
+        _hb.set_title("Media Organizer & Roku Router v2.1")
+        self.set_titlebar(_hb)
         self.set_default_size(940, 660)
         self.plan_rows = []
         self.last_moves = []

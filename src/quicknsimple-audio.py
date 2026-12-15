@@ -339,6 +339,10 @@ def rip_cd_mp3(out_dir, artist, album, join_seamless=False, progress_cb=None):
 class QuickNSimpleAudio(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="QuickNSimpleAudio v2.7")
+        _hb = Gtk.HeaderBar(show_close_button=True)
+        _hb.set_decoration_layout("menu:minimize,maximize,close")
+        _hb.set_title("QuickNSimpleAudio v2.7")
+        self.set_titlebar(_hb)
         self.set_default_size(700, 520)
         self.high_contrast = False
         self.speech_proc = None

@@ -46,6 +46,10 @@ def load_nice_font(size):
 class QuickNSimplePhoto(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="QuickNSimplePhoto v1.0 — Easy Photo Editor for Everyone")
+        _hb = Gtk.HeaderBar(show_close_button=True)
+        _hb.set_decoration_layout("menu:minimize,maximize,close")
+        _hb.set_title("QuickNSimplePhoto v1.0 — Easy Photo Editor for Everyone")
+        self.set_titlebar(_hb)
         self.set_default_size(1100, 740)
         self.high_contrast = False
         self.speech_proc = None

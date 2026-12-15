@@ -216,6 +216,10 @@ def export_obj(path, parts):
 class QuickNSimple3D(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="QuickNSimple3D v1.1 — Easy 3D Builder & 3D-Printer STL Maker")
+        _hb = Gtk.HeaderBar(show_close_button=True)
+        _hb.set_decoration_layout("menu:minimize,maximize,close")
+        _hb.set_title("QuickNSimple3D v1.1 — Easy 3D Builder & 3D-Printer STL Maker")
+        self.set_titlebar(_hb)
         self.set_default_size(1140, 750)
         self.high_contrast = False
         self.speech_proc = None
