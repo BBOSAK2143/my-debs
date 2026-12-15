@@ -4,10 +4,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, pkexec | policykit-1
 Filename: ./deb-inspector_1.5_all.deb
-Size: 5456
-MD5sum: cdf3351d7d4c1133494f6bfd6bf1ba45
-SHA1: 2499a1b4b878541a7e854ae64e0b3c92ba73b5da
-SHA256: b0836de33ef982976a8161e5036df3eb44424f07f89cf9ac410fa3415e961eb5
+Size: 5458
+MD5sum: eca07cadf40f80fc8bbd340f4b976255
+SHA1: b22256bb76b2d68e91c59c1f38fc67e7032274c6
+SHA256: 9e67f43a0b51f10921dc75d3c116c4f6e73211ce40d7f41791d698058bb052a8
 Section: utils
 Priority: optional
 Description: Deb Inspector - Safe .deb Viewer, Installer & 1-Click Uninstaller
@@ -176,9 +176,9 @@ Depends: pkexec | policykit-1, python3, python3-gi, gir1.2-gtk-3.0
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./safe-uninstaller_1.5_all.deb
 Size: 6164
-MD5sum: d768480337e23d7b7f5ca623d3758ffd
-SHA1: 81cb8e232d79d5de5ae8fa86096af6abef6d9c85
-SHA256: 1547719a30278474ec480bbd48bd8b4829b0ef1a74affe6837eb212b7af5f629
+MD5sum: 4f3b37ff48fe27569a16aabebe621757
+SHA1: dba38b39afc31fd7cc7ee095c4b4867d75fd7b63
+SHA256: 1f8205f698f794fe07fd34fc4e212963b72613fa41f9d74202784ef45734a2fd
 Section: utils
 Priority: optional
 Description: SafeUninstaller - Pushbutton-Style Safe Program Remover for Ubuntu & Linux Mint
