@@ -11,7 +11,7 @@ os.makedirs(SAVE_DIR, exist_ok=True)
 AUDIO_EXTS = {".mp3", ".m4a", ".flac", ".ogg", ".wav"}
 
 CSS_NORMAL = b"""
-button { padding: 6px 10px; border-radius: 7px; font-weight: 600; }
+box button, grid button, notebook button, scrolledwindow button { padding: 6px 10px; border-radius: 7px; font-weight: 600; }
 .big-title { font-size: 17px; font-weight: 700; }
 .status-bar { font-size: 14px; font-weight: 600; padding: 4px; }
 """

@@ -91,10 +91,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-cairo
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./quicknsimple-3d_1.1_all.deb
-Size: 19596
-MD5sum: 807214d4b2f569747e4488c1be48e92c
-SHA1: c6c53c1b8b74df9f2216f82c13ba903a08c20cbb
-SHA256: 43ce30ef55507655e47e3b6ca8863b053dc1959e61021012c5f4702d75066b71
+Size: 19612
+MD5sum: 2ea2ea6ad247ad0ddfd2bd54fea12a5f
+SHA1: 2624315f9f4c01e56510e064fce6d57eb86e3bc5
+SHA256: 61d7db650a04e613bcf30f6c6a120c06767ec939d5be2b5d7d58b4524df3e21f
 Section: graphics
 Priority: optional
 Description: QuickNSimple3D - Effortless 3D builder & 3D-printer STL maker for everyone
@@ -108,10 +108,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg
 Recommends: speech-dispatcher, espeak-ng, pulseaudio-utils
 Filename: ./quicknsimple-audio_2.7_all.deb
-Size: 27866
-MD5sum: dfce618a5dd649a46baec6252a12e01b
-SHA1: cb85940486cfe5c4698be254a1e39c5e67874ad4
-SHA256: 7870ebf9bd942a1320bce4adfda457aa0ac0c5f52cd142499a40cc6c72a10209
+Size: 27882
+MD5sum: e7f94d1cfc156b8577232e06a6ae0907
+SHA1: 9d6bd04ecae16697181ffcc6d9d8fc17f271552f
+SHA256: 443a393476a40504616e8965903bde8900f1ecddbbed44f46e8962caa6debe54
 Section: sound
 Priority: optional
 Description: QuickNSimpleAudio - Easy Recorder, Gapless CD Ripper & Split-Album Phone/CD Tag Fixer
@@ -124,10 +124,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-cairo, python3-pil
 Recommends: speech-dispatcher, espeak-ng, poppler-utils
 Filename: ./quicknsimple-office_1.4_all.deb
-Size: 25602
-MD5sum: 41bb044fe0a19ee5a0d91e182145a5b7
-SHA1: 8b5626814e839315cdd739ece6f61be3e9f04521
-SHA256: 7d3309b1238522a80816e464c86a71c4af47ac470bd219fac5394591f64936af
+Size: 25608
+MD5sum: 4f12135d9105b5678402f790a3f1f444
+SHA1: 6e973c00c73a98bd1d2b63e59d97c723217e1aee
+SHA256: 529d7de8baedb5861a904fe53e386dbde5dda38df6e33929965e94e353454ceb
 Section: office
 Priority: optional
 Description: QuickNSimpleOffice - Effortless all-in-one office suite for all ages & abilities
@@ -141,10 +141,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-pil
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./quicknsimple-photo_1.0_all.deb
-Size: 13374
-MD5sum: 85de05b400d1016b16b0fb7695d3b52d
-SHA1: dc0717da9f6734e6bda8b7eeacaafa66e41089f5
-SHA256: 638f1f7bc9cf13bbab179cdc2d5e7e924d8921edc0b1a74124ef4a93f48ccaed
+Size: 13394
+MD5sum: 1f71718ca50642b1fad16a1b87c674de
+SHA1: 9945f4e304112c3778e406721da4a2c2426c59bf
+SHA256: ffb22c8728d316f582266e4470d210da765e0e2ab90adab004f1aaeb8b277118
 Section: graphics
 Priority: optional
 Description: QuickNSimplePhoto - Effortless photo editor for everyone (Zero GIMP clutter)
@@ -158,10 +158,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./quicknsimple-video_1.0_all.deb
-Size: 14020
-MD5sum: 2420443bb9906568b0dd5b873393808b
-SHA1: 9bef0af6866f93c6de4c16d9e86adf731c7315b3
-SHA256: 0d34eecb5c50719e6ab62cf8d253313fe85cb6f7656b2f708b4f8c189f61dca8
+Size: 14044
+MD5sum: 6c7978de07274636dff7e1243970516f
+SHA1: fc50c451121e73ea9c6588c826fca6778e6a6d4c
+SHA256: ad97dcff063089b67f02d08cf66aaa0b0292ef481040faa854645fc8ac69fce0
 Section: video
 Priority: optional
 Description: QuickNSimpleVideo - Effortless 2-part movie joiner, trimmer & video helper
