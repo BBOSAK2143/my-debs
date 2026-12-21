@@ -19,10 +19,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ntfs-3g, exfatprogs, e2fsprogs, parted, smartmontools, psmisc
 Filename: ./drive-mounter_2.0_all.deb
-Size: 9756
-MD5sum: 9e951ce1304c2a8bbf67eed7ef237afe
-SHA1: 37ccf3494d70082c2e3caca8f0e63b2329f43352
-SHA256: f692399dae5a6ac3cf3b56b2ce8b111c3f6f8172df2afeaaa17e8a4799b373f0
+Size: 9878
+MD5sum: 0d042a6d932e7a394797d076a8965a12
+SHA1: 9a3b32becc7363e1b38ab23a6706f32873790e11
+SHA256: bcdbd7bf4ba77df01126141f435cda082bf5e15ab08065cea037c960424062dd
 Section: utils
 Priority: optional
 Description: Drive Mounter & Large-Drive Doctor for Ubuntu & Linux Mint
@@ -48,10 +48,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0
 Filename: ./laptop-typing-guard_1.0_all.deb
-Size: 4048
-MD5sum: fa41b313fc20f8559b2d5da180e0795f
-SHA1: bcf150818af39545758c5daae338c1c805ecc715
-SHA256: dbbbdb0dfd035b7e5a558f159dd66c11e062e13542db2988e5d534bf11a98aae
+Size: 4212
+MD5sum: 8dae7218242f9c75a6bdd1fec73091d2
+SHA1: 06fc5d5490333ed2aa9f7bfdeec2436094ab9cca
+SHA256: d15b4749f49b98e871c424d9b196b55960a304bae231badbc2f906458ac51c1a
 Section: utils
 Priority: optional
 Description: Laptop Typing & Palm-Erase Guard (Stops Touchpad Cursor Jumps While Typing)
@@ -76,10 +76,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, nemo, plocate
 Filename: ./nemo-default-switcher_2.0_all.deb
-Size: 8470
-MD5sum: 699a03db5ecb10b72a11d34d585cba01
-SHA1: f2c30abd22d8e9b4b242478469703944871bb07c
-SHA256: 0dafb70038cc25ae402c1adc54e5ce19391a96fc8066a1c4b507c110cf2abdef
+Size: 8630
+MD5sum: 0fb1d3b87e5ba51c38ed19065442a31c
+SHA1: 458572e047f99a86e95ff29b86e4edbe036030f7
+SHA256: 931c2d8e9555a1e777962a5696144f2a62c83980803e617aca91a304e2258389
 Section: utils
 Priority: optional
 Description: Nemo Default File Manager Switcher & Instant SSD Search Cure
@@ -175,10 +175,10 @@ Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: pkexec | policykit-1, python3, python3-gi, gir1.2-gtk-3.0
 Recommends: speech-dispatcher, espeak-ng
 Filename: ./safe-uninstaller_1.5_all.deb
-Size: 6164
-MD5sum: 4f3b37ff48fe27569a16aabebe621757
-SHA1: dba38b39afc31fd7cc7ee095c4b4867d75fd7b63
-SHA256: 1f8205f698f794fe07fd34fc4e212963b72613fa41f9d74202784ef45734a2fd
+Size: 12296
+MD5sum: 66b3304bcf73c19d6479eb643ec236dc
+SHA1: caa89c3f89f152b484a21536d522030de177639f
+SHA256: ff9c766d5920c3e5cc57a79f6ca2bd9a4648127142925bb423e9b9c77f8d9f5c
 Section: utils
 Priority: optional
 Description: SafeUninstaller - Pushbutton-Style Safe Program Remover for Ubuntu & Linux Mint
@@ -190,10 +190,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, software-properties-common, curl, gnupg, ca-certificates
 Filename: ./ubuntu-repo-manager_1.1_all.deb
-Size: 8780
-MD5sum: b2588feddc24a67d449e1248ad51cd9e
-SHA1: 61062d437c4c46327b02bed16198ab7d43c3edb6
-SHA256: 534709cdec660f9ab404fa84156cd65e67b979e7417565a9132eca39a5a5c94d
+Size: 8912
+MD5sum: 0796469a6e75abbe4f2573e8edbc1211
+SHA1: ffe1e782c735ec39507a20c7a231517d52a65b5a
+SHA256: e73c30bcae68e3d79903091c148af1cc70b6bc8757a61c7efb81242606217420
 Section: admin
 Priority: optional
 Description: Ubuntu Repo & PPA Manager (Modern repogen Replacement)
@@ -204,10 +204,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, update-manager-core
 Filename: ./ubuntu-upgrade-doctor_1.0_all.deb
-Size: 7520
-MD5sum: 081d035b9d6ab284b2f14e2bbce8b81f
-SHA1: c0388ce6e1ab1d5df98cca0d27f7e8e1679b9bff
-SHA256: 0e8167fc4fb4b6c456e38c1f4286acd0b22bdf40ccf682c778e0172f6635c97f
+Size: 7652
+MD5sum: 544a00ef57fe0d8687b87ebcd2b0bea8
+SHA1: 491a9ca85d468776816b4a797ca72fa5200033f0
+SHA256: 68bd5012151de95b1f9000bb9358a0fd52f498ea932e68939d46356e5c057e38
 Section: admin
 Priority: optional
 Description: Ubuntu Release Upgrade Doctor (Fixes Vanishing Upgrade Button)
@@ -218,10 +218,10 @@ Architecture: all
 Maintainer: BBOSAK2143 <BBOSAK2143@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg, handbrake-cli, lsdvd, eject
 Filename: ./videos-to-roku-fullscreen_7.8_all.deb
-Size: 55984
-MD5sum: da1c552a3972c5273e041a785940908f
-SHA1: 57ac5609dc67a825584b57377a4c0f442eeb549c
-SHA256: 240e642c6ce8d8371959facf5a6e06178a536043890151b0e0e29fe61b247374
+Size: 38832
+MD5sum: 0f23cac06577367f96fd770545131569
+SHA1: 8369af7e88634657a89cfefd5a393d9dcb96bdda
+SHA256: 816cf509b586fe6b3c814e51d907434849b494b4094947e3bb402153529a7b65
 Section: video
 Priority: optional
 Description: Unified DVD & Video Organizer + Fast Roku Fullscreen Converter
