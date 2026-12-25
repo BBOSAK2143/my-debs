@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
+import sys
 import os, sys, json, shutil, subprocess, zipfile, xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 from datetime import datetime
 import gi
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk, Gdk, GLib, Pango, GdkPixbuf
+from gi.repository import Gtk, Gdk, GLib, Gio, Pango, GdkPixbuf
 import cairo
 
 APP_DIR = os.path.expanduser("~/Documents/QuickNSimpleOffice")
@@ -764,7 +765,27 @@ class QuickNSimpleOffice(Gtk.ApplicationWindow):
             pdf_row.pack_start(b, False, False, 0)
         box.pack_start(pdf_row, False, False, 0)
 
-        sw = Gtk.ScrolledWindow()
+        pdf_nav = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        b_open_pdf = Gtk.Button(label="📖 Open PDF...")
+        b_open_pdf.get_style_context().add_class("suggested-action")
+        b_open_pdf.connect("clicked", self._pdf_open_dialog)
+        b_prev = Gtk.Button(label="◀ Prev"); b_prev.connect("clicked", lambda *_: self._pdf_step(-1))
+        b_next = Gtk.Button(label="Next ▶"); b_next.connect("clicked", lambda *_: self._pdf_step(1))
+        b_zout = Gtk.Button(label="Zoom −"); b_zout.connect("clicked", lambda *_: self._pdf_zoom(-25))
+        b_zin = Gtk.Button(label="Zoom +"); b_zin.connect("clicked", lambda *_: self._pdf_zoom(25))
+        self.pdf_page_lbl = Gtk.Label(label="No PDF loaded — click Open PDF or double-click any .pdf file")
+        for w in (b_open_pdf, b_prev, b_next, b_zout, b_zin, self.pdf_page_lbl):
+            pdf_nav.pack_start(w, False, False, 0)
+        box.pack_start(pdf_nav, False, False, 0)
+
+        self.pdf_path = None; self.pdf_page = 1; self.pdf_total = 0; self.pdf_dpi = 135; self.pdf_text = ""
+        self.pdf_img = Gtk.Image()
+        self.pdf_sw = Gtk.ScrolledWindow(shadow_type=Gtk.ShadowType.IN)
+        self.pdf_sw.add(self.pdf_img)
+        box.pack_start(self.pdf_sw, True, True, 0)
+
+        exp_help = Gtk.Expander(label="Plain-English User Guide")
+        sw = Gtk.ScrolledWindow(); sw.set_min_content_height(95)
         lbl = Gtk.Label(xalign=0, yalign=0)
         lbl.set_line_wrap(True); lbl.set_selectable(True)
         lbl.set_markup(
@@ -781,8 +802,55 @@ class QuickNSimpleOffice(Gtk.ApplicationWindow):
             "• <b>4. Draw:</b> Sketch with Pen, Highlighter, Box, Circle, or Eraser and save as PNG.\n"
             "• <b>5. PDF &amp; Help:</b> Combine PDFs or turn photos into a PDF in two clicks."
         )
-        sw.add(lbl); box.pack_start(sw, True, True, 0)
+        sw.add(lbl); exp_help.add(sw); box.pack_start(exp_help, False, False, 0)
         return box
+
+    def _pdf_open_dialog(self, _b):
+        dlg = Gtk.FileChooserDialog(title="Open PDF Document", parent=self, action=Gtk.FileChooserAction.OPEN)
+        dlg.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OPEN, Gtk.ResponseType.OK)
+        ff = Gtk.FileFilter(); ff.set_name("PDF Documents (*.pdf)"); ff.add_pattern("*.pdf"); ff.add_pattern("*.PDF")
+        dlg.add_filter(ff)
+        if dlg.run() == Gtk.ResponseType.OK:
+            self.open_pdf_file(dlg.get_filename())
+        dlg.destroy()
+
+    def open_pdf_file(self, path):
+        if not path or not os.path.isfile(path): return
+        self.pdf_path = path; self.pdf_page = 1; self.pdf_total = 1
+        try:
+            out = subprocess.check_output(["pdfinfo", path], text=True, stderr=subprocess.DEVNULL)
+            for ln in out.splitlines():
+                if ln.startswith("Pages:"): self.pdf_total = max(1, int(ln.split(":", 1)[1].strip()))
+        except Exception: pass
+        if hasattr(self, "nb"): self.nb.set_current_page(4)
+        self.set_title(f"QuickNSimpleOffice — {os.path.basename(path)}")
+        self._pdf_render()
+
+    def _pdf_step(self, delta):
+        if not self.pdf_path: return
+        self.pdf_page = max(1, min(self.pdf_total, self.pdf_page + delta))
+        self._pdf_render()
+
+    def _pdf_zoom(self, delta):
+        self.pdf_dpi = max(75, min(260, self.pdf_dpi + delta))
+        if self.pdf_path: self._pdf_render()
+
+    def _pdf_render(self):
+        if not self.pdf_path: return
+        prefix = f"/tmp/qns_pdf_{os.getpid()}"
+        for fn in os.listdir("/tmp"):
+            if fn.startswith(f"qns_pdf_{os.getpid()}"):
+                try: os.remove(os.path.join("/tmp", fn))
+                except Exception: pass
+        subprocess.run(["pdftoppm", "-png", "-r", str(self.pdf_dpi), "-f", str(self.pdf_page), "-l", str(self.pdf_page), self.pdf_path, prefix], check=False)
+        pngs = sorted(fn for fn in os.listdir("/tmp") if fn.startswith(f"qns_pdf_{os.getpid()}") and fn.endswith(".png"))
+        if pngs:
+            self.pdf_img.set_from_file(os.path.join("/tmp", pngs[0]))
+        try:
+            self.pdf_text = subprocess.check_output(["pdftotext", "-f", str(self.pdf_page), "-l", str(self.pdf_page), self.pdf_path, "-"], text=True, stderr=subprocess.DEVNULL)
+        except Exception:
+            self.pdf_text = ""
+        self.pdf_page_lbl.set_text(f"Page {self.pdf_page} of {self.pdf_total} ({self.pdf_dpi} DPI)")
 
     def _pdf_combine(self, _b):
         if not shutil.which("pdfunite"):
@@ -831,8 +899,26 @@ class QuickNSimpleOffice(Gtk.ApplicationWindow):
             except Exception: pass
 
 class QuickNSimpleApp(Gtk.Application):
-    def __init__(self): super().__init__(application_id="org.bbosak.QuickNSimpleOffice")
-    def do_activate(self): (self.get_active_window() or QuickNSimpleOffice(self)).present()
+    def __init__(self):
+        super().__init__(application_id="org.bbosak.QuickNSimpleOffice", flags=Gio.ApplicationFlags.NON_UNIQUE | Gio.ApplicationFlags.HANDLES_OPEN)
+    def _load_doc(self, win, path):
+        if path and os.path.isfile(path):
+            if path.lower().endswith(".pdf"):
+                win.open_pdf_file(path); return
+            win.write_view.get_buffer().set_text(read_any_text_file(path))
+            win.set_title(f"QuickNSimpleOffice — {os.path.basename(path)}")
+    def do_activate(self):
+        w = self.get_active_window() or QuickNSimpleOffice(self)
+        w.connect("delete-event", lambda *_: (self.quit(), False)[-1])
+        w.show_all()
+        if len(sys.argv) > 1: self._load_doc(w, sys.argv[1])
+        w.present()
+    def do_open(self, files, _n, _h):
+        w = self.get_active_window() or QuickNSimpleOffice(self)
+        w.connect("delete-event", lambda *_: (self.quit(), False)[-1])
+        w.show_all()
+        if files: self._load_doc(w, files[0].get_path())
+        w.present()
 
 if __name__ == "__main__":
-    QuickNSimpleApp().run(None)
+    QuickNSimpleApp().run(sys.argv)

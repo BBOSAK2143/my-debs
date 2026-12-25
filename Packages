@@ -102,32 +102,32 @@ Description: QuickNSimple3D - Effortless 3D builder & 3D-printer STL maker for e
  simple millimeter sliders, live shaded 3D preview, Read Aloud, High Contrast, and .STL/.OBJ export.
 
 Package: quicknsimple-audio
-Version: 2.7
+Version: 2.8
 Architecture: all
 Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg
 Recommends: speech-dispatcher, espeak-ng, pulseaudio-utils
-Filename: ./quicknsimple-audio_2.7_all.deb
-Size: 27872
-MD5sum: 619e15fbc178d4845387ed70ae98a1c9
-SHA1: b4aec51eaef7f5063379381a227a69925734789e
-SHA256: 9ecf69621320c9ce8632eab61c0405c18f446e335ec2227e3bd39c1c42510466
+Filename: ./quicknsimple-audio_2.8_all.deb
+Size: 27874
+MD5sum: bbb1bb0c4d5d16215715644656381a50
+SHA1: 542bc8026897ce8d6ada55b58996990491af7a8b
+SHA256: 224400a9ccddf8fbcf9754a0da4c2f4ec2b3f401f8dd96332d1eb43dbdef3900
 Section: sound
 Priority: optional
 Description: QuickNSimpleAudio - Easy Recorder, Gapless CD Ripper & Split-Album Phone/CD Tag Fixer
  Checks every track in every album folder (catching mid-disc Double-CD orphans & Unknown Artist tracks).
 
 Package: quicknsimple-office
-Version: 1.1
+Version: 1.5
 Architecture: all
 Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-cairo, python3-pil
 Recommends: speech-dispatcher, espeak-ng, poppler-utils
-Filename: ./quicknsimple-office_1.4_all.deb
-Size: 25608
-MD5sum: 89a8dd4535634692549f318042155842
-SHA1: 855bf28d08ef35f7f9b95b8074627ddc25faf89e
-SHA256: 488b3918c8f61f0a22ba476a5c44fae09ad28d1822e49fb3a69108c814277668
+Filename: ./quicknsimple-office_1.5_all.deb
+Size: 26610
+MD5sum: 1fec6ac09cc1c55a579af84ae0c61f0f
+SHA1: 7ed00a30e82881f588392ed919834934fab2569b
+SHA256: e4faaeeaebdbcb1825e81704192a2e5c63a568cf779ddfe960b4e42f05c6cf81
 Section: office
 Priority: optional
 Description: QuickNSimpleOffice - Effortless all-in-one office suite for all ages & abilities
@@ -135,16 +135,16 @@ Description: QuickNSimpleOffice - Effortless all-in-one office suite for all age
  Exports native Word (.docx), Excel (.xlsx), PowerPoint (.pptx), LibreOffice (.odt/.ods/.odp), and PDF.
 
 Package: quicknsimple-photo
-Version: 1.0
+Version: 1.1
 Architecture: all
 Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-pil
 Recommends: speech-dispatcher, espeak-ng
-Filename: ./quicknsimple-photo_1.0_all.deb
-Size: 13376
-MD5sum: 498c1aede53b9d0f879666935455a3c0
-SHA1: 9331eec8a37ed18ee44fedf532c67fb55c1da448
-SHA256: 7f9f1d2f3f4fb82dae43a068054c29303c439570b966b244a2b94954fd5c0d9c
+Filename: ./quicknsimple-photo_1.1_all.deb
+Size: 13552
+MD5sum: c8569c73e4d3a642c63c01f10b60a429
+SHA1: 36b3442b38fd8d0265940c614a2c88bd9cc17fba
+SHA256: 3acb01c721f4ea66b6d912d50786b83c10d3fa55b7a5d4fdcf985fc82d8c4937
 Section: graphics
 Priority: optional
 Description: QuickNSimplePhoto - Effortless photo editor for everyone (Zero GIMP clutter)
@@ -152,16 +152,16 @@ Description: QuickNSimplePhoto - Effortless photo editor for everyone (Zero GIMP
  Rotate, Flip, Undo, Read Aloud, High Contrast mode, and JPG/PNG/PDF saving.
 
 Package: quicknsimple-video
-Version: 1.0
+Version: 1.1
 Architecture: all
 Maintainer: BBOSAK2143 <bbosak2143@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg
 Recommends: speech-dispatcher, espeak-ng
-Filename: ./quicknsimple-video_1.0_all.deb
-Size: 14024
-MD5sum: ccc28aa5bebb03e95ae3d0f2c35479ca
-SHA1: f3f2f34adc8e77eb26ff4401dfe5fc9554f040cf
-SHA256: 983ffb433bb33a374b2e48113cac03a8aeac563837c16415c4ed8ab7c1b43b12
+Filename: ./quicknsimple-video_1.1_all.deb
+Size: 14030
+MD5sum: beec06814c2742bc6afe366cf54ff2d3
+SHA1: 59ab85cf106d9dd454e4343cb3326cd984c882c8
+SHA256: 0f8f3d0a96f5745f0056a474110e42206713943eadb7ec1b049f16f65ef81e9a
 Section: video
 Priority: optional
 Description: QuickNSimpleVideo - Effortless 2-part movie joiner, trimmer & video helper

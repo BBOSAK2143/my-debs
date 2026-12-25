@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, shutil, subprocess
+import os, sys, shutil, subprocess
 from datetime import datetime
 from PIL import Image, ImageOps, ImageEnhance, ImageDraw, ImageFont
 import gi
@@ -67,6 +67,7 @@ class QuickNSimplePhoto(Gtk.ApplicationWindow):
         self.disp_off = (0.0, 0.0)
 
         self._make_welcome_canvas()
+        self.connect('delete-event', lambda *_: (app.quit(), False)[-1])
         self._build_ui()
         self.show_all()
 
@@ -385,9 +386,24 @@ class QuickNSimplePhoto(Gtk.ApplicationWindow):
 
 class QuickNSimplePhotoApp(Gtk.Application):
     def __init__(self):
-        super().__init__(application_id="org.bbosak.QuickNSimplePhoto", flags=Gio.ApplicationFlags.NON_UNIQUE)
+        super().__init__(application_id="org.bbosak.QuickNSimplePhoto", flags=Gio.ApplicationFlags.NON_UNIQUE | Gio.ApplicationFlags.HANDLES_OPEN)
+    def _open_path(self, win, path):
+        if path and os.path.isfile(path):
+            try:
+                im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+                win._push_undo(); win.img = im; win._refresh_canvas(f"Opened {os.path.basename(path)}")
+            except Exception as e:
+                win._info("Could Not Open Photo", str(e))
     def do_activate(self):
-        (self.get_active_window() or QuickNSimplePhoto(self)).present()
+        win = self.get_active_window() or QuickNSimplePhoto(self)
+        if len(sys.argv) > 1:
+            self._open_path(win, sys.argv[1])
+        win.present()
+    def do_open(self, files, _n, _hint):
+        win = self.get_active_window() or QuickNSimplePhoto(self)
+        if files:
+            self._open_path(win, files[0].get_path())
+        win.present()
 
 if __name__ == "__main__":
-    QuickNSimplePhotoApp().run(None)
+    QuickNSimplePhotoApp().run(sys.argv)

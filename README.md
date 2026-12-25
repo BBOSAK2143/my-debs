@@ -46,10 +46,10 @@ Beginner-friendly, GUI-driven `.deb` packages built to fix everyday Ubuntu and L
 
 | Package | File | What It Does |
 | :--- | :--- | :--- |
-| **QuickNSimple Audio v2.7** | `quicknsimple-audio_2.7_all.deb` | Fast, no-nonsense audio conversion and trimming |
-| **QuickNSimple Video v1.0** | `quicknsimple-video_1.0_all.deb` | Straightforward everyday video conversions |
-| **QuickNSimple Photo v1.0** | `quicknsimple-photo_1.0_all.deb` | Quick batch image resizing and format conversion |
-| **QuickNSimple Office v1.4** | `quicknsimple-office_1.4_all.deb` | Lightweight everyday document helpers |
+| **QuickNSimple Audio v2.8** | `quicknsimple-audio_2.8_all.deb` | Fast, no-nonsense audio conversion and trimming |
+| **QuickNSimple Video v1.1** | `quicknsimple-video_1.1_all.deb` | Straightforward everyday video conversions |
+| **QuickNSimple Photo v1.1** | `quicknsimple-photo_1.1_all.deb` | Quick batch image resizing and format conversion |
+| **QuickNSimple Office v1.5** | `quicknsimple-office_1.5_all.deb` | Lightweight everyday document helpers |
 | **QuickNSimple 3D v1.1** | `quicknsimple-3d_1.1_all.deb` | Accessible 3D model viewing and conversion tools |
 
 ---
